@@ -1,10 +1,14 @@
 import config from "@config/config.json";
 import theme from "@config/theme.json";
-import { JsonContext } from "context/state";
 import { ThemeProvider } from "next-themes";
 import Head from "next/head";
 import { useEffect, useState } from "react";
 import TagManager from "react-gtm-module";
+import "@fontsource/lora/400";
+import "@fontsource/lora/400-italic";
+import "@fontsource/lora/500";
+import "@fontsource/lora/600";
+import "@fontsource/lora/700";
 import "styles/style.scss";
 
 const App = ({ Component, pageProps }) => {
@@ -44,7 +48,7 @@ const App = ({ Component, pageProps }) => {
   }, []);
 
   return (
-    <JsonContext>
+    <>
       <Head>
         {/* google font css */}
         <link
@@ -66,7 +70,7 @@ const App = ({ Component, pageProps }) => {
       <ThemeProvider attribute="class" defaultTheme={default_theme}>
         <Component {...pageProps} />
       </ThemeProvider>
-    </JsonContext>
+    </>
   );
 };
 

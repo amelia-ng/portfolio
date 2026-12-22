@@ -9,7 +9,11 @@ const Document = () => {
     <Html lang="en">
       <Head>
         {/* favicon */}
-        <link rel="shortcut icon" href={favicon} />
+        <link
+          rel="icon"
+          type="image/png"
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${favicon}`}
+        />
         {/* theme meta */}
         <meta name="theme-name" content="geeky-nextjs" />
         <meta name="msapplication-TileColor" content="#000000" />

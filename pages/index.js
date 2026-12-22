@@ -8,6 +8,7 @@ import Link from "next/link";
 import {
   FaEnvelope,
   FaGithub,
+  FaOrcid,
   FaLinkedin,
   FaMapMarkerAlt,
   FaUniversity,
@@ -15,13 +16,16 @@ import {
 
 const Home = ({ main_section, publications = [], projects = [] }) => {
   const contactInfo = {
-    university: "MS Data Science at University of Michigan-Dearborn",
+    degree: "MS Data Science at",
+    university: "University of Michigan-Dearborn",
     mail: "amelianguyen.ds@gmail.com",
     location: "Detroit, MI",
     linkedin: "https://www.linkedin.com/in/ameliang12/",
     linkedinLabel: "in/ameliang12",
     github: "https://github.com/amelia-ng",
     githubLabel: "amelia-ng",
+    orcid: "https://orcid.org/0009-0007-0799-5193",
+    orcidLabel: "0009-0007-0799-5193",
   };
 
   return (
@@ -29,7 +33,7 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
       <section className="home-intro section pt-10">
         <div className="container">
           <div className="row items-start">
-            <aside className="mb-10 lg:col-3 lg:mb-0">
+            <aside className="home-sidebar mb-10 lg:col-3 lg:mb-0">
               <div className="profile-sidebar px-5 py-6 text-center">
                 <ImageFallback
                   className="profile-photo mx-auto mb-6 rounded object-cover"
@@ -42,7 +46,10 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
                 <ul className="space-y-4 text-left">
                   <li className="profile-detail">
                     <FaUniversity />
-                    <span>{contactInfo.university}</span>
+                    <span>
+                      {contactInfo.degree}{" "}
+                      <span className="nowrap">{contactInfo.university}</span>
+                    </span>
                   </li>
                   <li className="profile-detail">
                     <FaMapMarkerAlt />
@@ -74,11 +81,21 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
                       {contactInfo.githubLabel}
                     </Link>
                   </li>
+                  <li className="profile-detail">
+                    <FaOrcid />
+                    <Link
+                      href={contactInfo.orcid}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {contactInfo.orcidLabel}
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </aside>
 
-            <div className="lg:col-9">
+            <div className="home-main lg:col-9">
               {main_section && (
                 <div className="mb-10">
                   <div id="main-section">
@@ -87,7 +104,7 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
                     {main_section.subheader &&
                       markdownify(main_section.subheader, "h2", "mb-0")}
                   </div>
-                  <div className="rounded border border-border px-5 pt-4 dark:border-darkmode-border">
+                  <div className="pt-4">
                     <div className="row">
                       {main_section.paragraphs?.map((p, i) => (
                         <div
@@ -108,7 +125,7 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
 
               <section id="resume" className="mt-12">
                 {markdownify("Resume", "h1", "section-title mb-6")}
-                <a className="home-action-link inline-block rounded border border-primary px-6 py-3 font-semibold text-primary transition duration-200" href={`https://drive.google.com/file/d/1pXM2LsyftuLeDvuegB7fHSsM8xXa8lCG/view?usp=sharing`} target="_blank" rel="noopener noreferrer">
+                <a className="home-action-link inline-block rounded border border-primary px-6 py-3 font-semibold text-primary transition duration-200" href={`https://drive.google.com/file/d/1gy_ZDjh6_btiS3dvT6qLCaRQzvA5x5ok/view?usp=sharing`} target="_blank" rel="noopener noreferrer">
                   View Resume
                 </a>
               </section>
@@ -198,6 +215,38 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
         }
 
 
+        .nowrap {
+          white-space: nowrap;
+        }
+
+        @media (min-width: 992px) {
+          .home-sidebar {
+            flex: 0 0 370px;
+            max-width: 370px;
+          }
+
+          .home-main {
+            flex: 1 1 0;
+            max-width: none;
+            min-width: 0;
+          }
+
+          /* Align the photo's center with the site title in the header.
+             The header's inner edge sits 16px right of this column below a
+             1320px viewport and level with it from 1352px; the photo (220px)
+             is about 81px wider than the title, hence the extra -40px. */
+          .profile-sidebar {
+            margin-left: calc(clamp(0px, 16px - (100vw - 1320px) / 2, 16px) - 40px);
+            padding-left: 0;
+            padding-right: 0;
+            text-align: left;
+          }
+
+          .profile-sidebar :global(.profile-photo) {
+            margin-left: 0;
+          }
+        }
+
         @media (max-width: 991px) {
           .profile-sidebar {
             position: static;
@@ -228,7 +277,7 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
 
 .home-intro :global(p),
 .home-intro :global(li) {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
   
@@ -242,7 +291,7 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
 @media (min-width: 768px) {
   .home-intro :global(p),
   .home-intro :global(li) {
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
 }
 
@@ -265,13 +314,13 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
 }
 
 .home-intro :global(.project-description) {
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .home-intro :global(.project-date),
 .home-intro :global(.project-achievements li) {
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 
@@ -281,12 +330,31 @@ const Home = ({ main_section, publications = [], projects = [] }) => {
 }
 
 .home-intro :global(.publication-title) {
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 @media (min-width: 768px) {
   .home-intro :global(.publication-title) {
-    font-size: 1.125rem;
+    font-size: 1rem;
+  }
+}
+
+/* section headings and project card titles, about 10% below the site defaults */
+.home-intro :global(h1) {
+  font-size: 1.45rem;
+}
+
+.home-intro :global(.home-project-card h3) {
+  font-size: 1.125rem;
+}
+
+.home-intro :global(.project-achievements h4) {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 768px) {
+  .home-intro :global(h1) {
+    font-size: 1.8rem;
   }
 }
 

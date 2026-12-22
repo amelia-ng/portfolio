@@ -32,9 +32,9 @@
   "fonts": {
     "font_family": {
       "primary": "Lora",
-      "primary_type": "serif",
-      "secondary": "Georgia",
-      "secondary_type": "serif"
+      "primary_type": "Georgia, serif",
+      "secondary": "Lora",
+      "secondary_type": "Georgia, serif"
     },
     "font_size": {
       "base": "16px",

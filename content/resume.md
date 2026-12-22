@@ -3,7 +3,7 @@ title: "Resume"
 button:
   enable: true
   label: "Download Resume"
-  link:  "/files/Amelia_Nguyen_ML_AI_Data_Scientist.pdf"
+  link: "https://drive.google.com/file/d/1gy_ZDjh6_btiS3dvT6qLCaRQzvA5x5ok/view?usp=sharing"
   target: "_blank"
 ---
 
